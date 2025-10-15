@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oficina de Informática: Desafios de Lógica</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cor-principal: #3a7bd5; /* Azul moderno */
+            --cor-secundaria: #00d2ff; /* Azul claro */
+            --cor-fundo: #f4f7f6;
+            --cor-cartao: #ffffff;
+            --cor-texto: #333333;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--cor-principal), var(--cor-secundaria));
+            color: var(--cor-texto);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 30px;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            color: var(--cor-principal);
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+
+        .enigma-section h2 {
+            text-align: center;
+            color: var(--cor-texto);
+            border-bottom: 2px solid var(--cor-secundaria);
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+
+        .enigma-card {
+            background-color: var(--cor-fundo);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .enigma-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        /* Estilo para cards bloqueados */
+        .enigma-card.locked {
+            opacity: 0.4;
+            pointer-events: none;
+        }
+
+
+        .enigma-card p {
+            font-size: 1.1em;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .enigma-card input[type="text"] {
+            width: calc(100% - 22px);
+            padding: 10px;
+            border: 2px solid var(--cor-principal);
+            border-radius: 5px;
+            font-size: 1em;
+            text-transform: uppercase;
+        }
+
+        .enigma-card button {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            background-color: var(--cor-principal);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+
+        .enigma-card button:hover {
+            background-color: #2b65c3;
+        }
+
+        .feedback {
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        .feedback.sucesso {
+            color: #28a745; /* Verde */
+        }
+
+        .feedback.erro {
+            color: #dc3545; /* Vermelho */
+        }
+
+        /* Seção de Jogos */
+        #jogos-section {
+            display: none; /* Inicialmente oculta */
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .jogos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .jogo-link {
+            text-decoration: none;
+            color: var(--cor-texto);
+            display: block;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .jogo-card {
+            background-color: var(--cor-cartao);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            border: 3px solid transparent;
+        }
+
+        .jogo-link:hover .jogo-card {
+            transform: scale(1.05);
+            border-color: var(--cor-principal);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .jogo-card h3 {
+            color: var(--cor-principal);
+            margin-top: 0;
+            font-size: 1.5em;
+        }
+
+        .jogo-card .icon {
+            font-size: 3em;
+            color: var(--cor-secundaria);
+            margin-bottom: 10px;
+        }
+        
+        .congratulations {
+            font-size: 1.2em;
+            color: #28a745;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>🔓 Desbloqueie a Lógica: Oficina de Informática ⚙️</h1>
+    </header>
+
+    <div class="enigma-section">
+        <h2>Primeiro, resolva os 10 enigmas!</h2>
+
+        <div class="enigma-card" id="card-enigma-1">
+            <h3>Enigma 1: O Cérebro</h3>
+            <p>Eu sou a parte principal do computador, onde a mágica da informação acontece. Sou o "cérebro" da máquina, rápido e pensador. Sem mim, nada se processa, nada amadurece.</p>
+            <input type="text" id="resposta-1" placeholder="Digite a resposta-chave (3 letras)" maxlength="15">
+            <button onclick="verificarEnigma(1, 'CPU')">Verificar Senha</button>
+            <div class="feedback" id="feedback-1"></div>
+        </div>
+
+        <div class="enigma-card locked" id="card-enigma-2">
+            <h3>Enigma 2: O Guardião</h3>
+            <p>Eu sou um vasto armário onde tudo se guarda, desde fotos de gato até a lição de casa. Mesmo que a luz se vá, meu conteúdo não se perde. Eu armazeno o sistema para que ele não se quebre.</p>
+            <input type="text" id="resposta-2" placeholder="Digite a resposta-chave (2 letras)" maxlength="15">
+            <button onclick="verificarEnigma(2, 'HD')">Verificar Senha</button>
+            <div class="feedback" id="feedback-2"></div>
+        </div>
+
+        <div class="enigma-card locked" id="card-enigma-3">
+            <h3>Enigma 3: O Tradutor</h3>
+            <p>Eu falo a língua que o computador entende, uma sequência de uns e zeros, que a máquina compreende. Não sou letra, nem sou número, mas a base de tudo que está lá.</p>
+            <input type="text" id="resposta-3" placeholder="Digite a resposta-chave" maxlength="15">
+            <button onclick="verificarEnigma(3, 'BINARIO')">Verificar Senha</button>
+            <div class="feedback" id="feedback-3"></div>
+        </div>
+        
+        <div class="enigma-card locked" id="card-enigma-4">
+            <h3>Enigma 4: A Memória Curta</h3>
+            <p>Eu sou uma memória muito rápida, mas passageira. Armazeno o que está sendo usado agora. Se a energia acabar, eu me esvazio e esqueço tudo na mesma hora.</p>
+            <input type="text" id="resposta-4" placeholder="Digite a resposta-chave (3 letras)" maxlength="20">
+            <button onclick="verificarEnigma(4, 'RAM')">Verificar Senha</button>
+            <div class="feedback" id="feedback-4"></div>
+        </div>
+        
+        <div class="enigma-card locked" id="card-enigma-5">
+            <h3>Enigma 5: O Ponto Colorido</h3>
+            <p>Eu sou a menor parte de uma imagem na sua tela. Uma minúscula cor que, junto com milhões de outros, forma fotos e vídeos. Sou a unidade básica da imagem digital.</p>
+            <input type="text" id="resposta-5" placeholder="Digite a resposta-chave" maxlength="10">
+            <button onclick="verificarEnigma(5, 'PIXEL')">Verificar Senha</button>
+            <div class="feedback" id="feedback-5"></div>
+        </div>
+
+        <div class="enigma-card locked" id="card-enigma-6">
+            <h3>Enigma 6: O Escritor</h3>
+            <p>Tenho muitas "teclas", mas não sou piano. Tenho letras, números e símbolos em um plano. Sem mim, a escrita no computador seria lenta. Eu sou a porta de entrada da sua ideia atenta.</p>
+            <input type="text" id="resposta-6" placeholder="Digite a resposta-chave" maxlength="15">
+            <button onclick="verificarEnigma(6, 'TECLADO')">Verificar Senha</button>
+            <div class="feedback" id="feedback-6"></div>
+        </div>
+
+        <div class="enigma-card locked" id="card-enigma-7">
+            <h3>Enigma 7: O Barreira</h3>
+            <p>Eu sou uma parede invisível que protege sua rede. Bloqueio os invasores antes que a ameaça se espalhe. Eu controlo quem entra e quem sai da sua conexão. Qual é o meu nome, guardião da proteção?</p>
+            <input type="text" id="resposta-7" placeholder="Digite a resposta-chave" maxlength="15">
+            <button onclick="verificarEnigma(7, 'FIREWALL')">Verificar Senha</button>
+            <div class="feedback" id="feedback-7"></div>
+        </div>
+        
+        <div class="enigma-card locked" id="card-enigma-8">
+            <h3>Enigma 8: O Armazenamento Aéreo</h3>
+            <p>Não sou chuva nem vapor, mas guardo seus arquivos no ar. Você me acessa pela internet, de qualquer lugar. Sou virtual, mas meus servidores são reais. Onde estão seus dados, em céus digitais?</p>
+            <input type="text" id="resposta-8" placeholder="Digite a resposta-chave" maxlength="15">
+            <button onclick="verificarEnigma(8, 'NUVEM')">Verificar Senha</button>
+            <div class="feedback" id="feedback-8"></div>
+        </div>
+        
+        <div class="enigma-card locked" id="card-enigma-9">
+            <h3>Enigma 9: A Janela Pequena</h3>
+            <p>Sou uma imagem pequena, mas represento um programa inteiro. Ao me clicar, a aplicação se abre por inteiro. Estou na área de trabalho, fácil de achar. Qual o meu nome, que ao toque vai te levar?</p>
+            <input type="text" id="resposta-9" placeholder="Digite a resposta-chave" maxlength="10">
+            <button onclick="verificarEnigma(9, 'ICONE')">Verificar Senha</button>
+            <div class="feedback" id="feedback-9"></div>
+        </div>
+
+        <div class="enigma-card locked" id="card-enigma-10">
+            <h3>Enigma 10: O Rato de Mesa</h3>
+            <p>Tenho corpo, rabo e botões, mas não sou um animal. Guio o seu cursor pela tela, para um destino final. Eu clico, arrasto e seleciono. Quem eu sou, que a navegação eu governo?</p>
+            <input type="text" id="resposta-10" placeholder="Digite a resposta-chave" maxlength="10">
+            <button onclick="verificarEnigma(10, 'MOUSE')">Verificar Senha</button>
+            <div class="feedback" id="feedback-10"></div>
+        </div>
+        
+    </div>
+
+    <section id="jogos-section">
+        <div class="congratulations">
+            🎉 Parabéns! Você desbloqueou os desafios de lógica! 🎉
+        </div>
+        <h2>Escolha seu Desafio: Pensamento Computacional em Ação</h2>
+        
+        <div class="jogos-grid">
+            
+            <a href="https://www.hypatiamat.com/jogos/torreHanoi/torreHanoi_HTML.html" target="_blank" class="jogo-link">
+                <div class="jogo-card">
+                    <div class="icon">🗼</div>
+                    <h3>Torre de Hanói</h3>
+                    <p>Desafio de algoritmos e planejamento. Mova todos os discos seguindo as regras!</p>
+                </div>
+            </a>
+
+            <a href="https://www.jogos360.com.br/travessia_do_rio.html" target="_blank" class="jogo-link">
+                <div class="jogo-card">
+                    <div class="icon">🛶</div>
+                    <h3>Travessia do Rio</h3>
+                    <p>Teste seu raciocínio lógico e as restrições do problema (Família e Prisioneiro).</p>
+                </div>
+            </a>
+            
+        </div>
+    </section>
+
+</div>
+
+<script>
+    const totalEnigmas = 10;
+    const respostasCorretas = {
+        1: 'CPU',
+        2: 'HD',
+        3: 'BINARIO',
+        // Aceita "RAM" ou "MEMORIA RAM"
+        4: ['RAM', 'MEMORIA RAM'], 
+        5: 'PIXEL',
+        6: 'TECLADO',
+        7: 'FIREWALL',
+        8: 'NUVEM',
+        9: 'ICONE',
+        10: 'MOUSE'
+    };
+    let enigmasResolvidos = 0;
+
+    // Aplica o bloqueio inicial nos cards, exceto no primeiro
+    document.addEventListener('DOMContentLoaded', () => {
+        for (let i = 2; i <= totalEnigmas; i++) {
+            document.getElementById(`card-enigma-${i}`).classList.add('locked');
+        }
+    });
+
+    function verificarEnigma(num, respostaCerta) {
+        const input = document.getElementById(`resposta-${num}`);
+        const feedback = document.getElementById(`feedback-${num}`);
+        const card = document.getElementById(`card-enigma-${num}`);
+        const proximoCard = document.getElementById(`card-enigma-${num + 1}`);
+        const respostaUsuario = input.value.toUpperCase().trim();
+
+        // Tratamento para respostas que podem ter múltiplas opções (ex: RAM)
+        const respostaEValida = Array.isArray(respostasCorretas[num]) 
+            ? respostasCorretas[num].includes(respostaUsuario) 
+            : respostaUsuario === respostasCorretas[num];
+
+        if (respostaEValida) {
+            feedback.textContent = '🔒 Senha Correta! Enigma desbloqueado.';
+            feedback.className = 'feedback sucesso';
+            
+            // Desativa e marca o card atual como resolvido
+            card.classList.remove('locked');
+            card.style.backgroundColor = '#e6ffe6'; // Fundo verde claro para indicar sucesso
+            input.disabled = true;
+            card.querySelector('button').disabled = true;
+            
+            enigmasResolvidos++;
+
+            // Libera o próximo enigma
+            if (proximoCard) {
+                proximoCard.classList.remove('locked');
+            }
+            
+            // Verifica se todos foram resolvidos
+            if (enigmasResolvidos === totalEnigmas) {
+                document.getElementById('jogos-section').style.display = 'block';
+            }
+
+        } else {
+            feedback.textContent = '❌ Senha incorreta. Tente novamente!';
+            feedback.className = 'feedback erro';
+        }
+    }
+</script>
+
+</body>
+</html>
